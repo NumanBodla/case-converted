@@ -1,0 +1,31 @@
+{
+  "name": "case-converted",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Case Converted — 100% client-side online text case converter, developer naming suite, platform guides, and SEO/GEO/AISEO architecture.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "build:feeds": "node scripts/build-site.mjs",
+    "build": "npm run build:client && npm run build:ssr && npm run build:feeds",
+    "start": "node server.mjs",
+    "preview": "node server.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

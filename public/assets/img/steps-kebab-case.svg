@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Kebab Case (Hyphen) Converter steps">
+  <rect width="640" height="320" rx="16" fill="#0F172A"/>
+  <path d="M130 140 H510" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="130" cy="140" r="44" fill="#4F46E5"/>
+  <text x="122" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">1</text>
+  <text x="72" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Paste Input Text</text>
+  <circle cx="320" cy="140" r="44" fill="#0EA5E9"/>
+  <text x="312" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">2</text>
+  <text x="262" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Select Case Mode</text>
+  <circle cx="510" cy="140" r="44" fill="#10B981"/>
+  <text x="502" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#052E16">3</text>
+  <text x="454" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Copy or Export</text>
+</svg>

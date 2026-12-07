@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Case Converted Tool Ecosystem">
+  <rect width="640" height="320" rx="16" fill="#0F172A"/>
+  <line x1="320" y1="160" x2="120" y2="76" stroke="#4F46E5" stroke-width="3"/>
+  <line x1="320" y1="160" x2="520" y2="76" stroke="#0EA5E9" stroke-width="3"/>
+  <line x1="320" y1="160" x2="120" y2="244" stroke="#10B981" stroke-width="3"/>
+  <line x1="320" y1="160" x2="520" y2="244" stroke="#6366F1" stroke-width="3"/>
+  <rect x="220" y="122" width="200" height="76" rx="16" fill="#4F46E5"/>
+  <text x="246" y="166" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Case Converted</text>
+  <rect x="44" y="44" width="152" height="58" rx="10" fill="#172042" stroke="#4F46E5"/>
+  <text x="68" y="78" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">Core Tools</text>
+  <rect x="444" y="44" width="152" height="58" rx="10" fill="#172042" stroke="#0EA5E9"/>
+  <text x="470" y="78" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">Dev Cases</text>
+  <rect x="44" y="218" width="152" height="58" rx="10" fill="#172042" stroke="#10B981"/>
+  <text x="64" y="252" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">Excel &amp; Word</text>
+  <rect x="444" y="218" width="152" height="58" rx="10" fill="#172042" stroke="#6366F1"/>
+  <text x="478" y="252" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">22+ Guides</text>
+</svg>

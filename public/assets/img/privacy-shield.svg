@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="100% Client-Side Local Browser Privacy">
+  <rect width="640" height="320" rx="16" fill="#0F172A"/>
+  <rect x="28" y="28" width="584" height="264" rx="12" fill="#111834" stroke="#10B981" stroke-width="2"/>
+  <path d="M320 68 L396 98 V162 C396 208 362 242 320 258 C278 242 244 208 244 162 V98 Z" fill="#064E3B" stroke="#10B981" stroke-width="3"/>
+  <rect x="298" y="150" width="44" height="36" rx="6" fill="#10B981"/>
+  <path d="M306 150 V136 A14 14 0 0 1 334 136 V150" fill="none" stroke="#34D399" stroke-width="4"/>
+  <text x="56" y="106" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#38BDF8">100% Local Browser</text>
+  <text x="56" y="132" font-family="system-ui,sans-serif" font-size="13" fill="#CBD5E1">Zero Server Uploads</text>
+  <text x="434" y="106" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#34D399">Web Worker Ready</text>
+  <text x="434" y="132" font-family="system-ui,sans-serif" font-size="13" fill="#CBD5E1">INP &lt; 50ms (50K+ chars)</text>
+</svg>
