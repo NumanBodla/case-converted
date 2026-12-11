@@ -127,7 +127,78 @@ function isMinorWord(wordLower: string, style: TitleStyle): boolean {
   return false;
 }
 
+const SMART_PRESERVE_TERMS: Record<string, string> = {
+  nasa: 'NASA',
+  api: 'API',
+  apis: 'APIs',
+  seo: 'SEO',
+  usa: 'USA',
+  uk: 'UK',
+  eu: 'EU',
+  html: 'HTML',
+  css: 'CSS',
+  sql: 'SQL',
+  json: 'JSON',
+  xml: 'XML',
+  http: 'HTTP',
+  https: 'HTTPS',
+  url: 'URL',
+  urls: 'URLs',
+  uuid: 'UUID',
+  pdf: 'PDF',
+  pdfs: 'PDFs',
+  csv: 'CSV',
+  crm: 'CRM',
+  ui: 'UI',
+  ux: 'UX',
+  ai: 'AI',
+  llm: 'LLM',
+  llms: 'LLMs',
+  cpu: 'CPU',
+  gpu: 'GPU',
+  ram: 'RAM',
+  sdk: 'SDK',
+  ide: 'IDE',
+  cli: 'CLI',
+  faq: 'FAQ',
+  faqs: 'FAQs',
+  ascii: 'ASCII',
+  utf: 'UTF',
+  mla: 'MLA',
+  apa: 'APA',
+  saas: 'SaaS',
+  iphone: 'iPhone',
+  ipad: 'iPad',
+  macos: 'macOS',
+  ios: 'iOS',
+  chatgpt: 'ChatGPT',
+  openai: 'OpenAI',
+  youtube: 'YouTube',
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  javascript: 'JavaScript',
+  typescript: 'TypeScript',
+  postgresql: 'PostgreSQL',
+  mysql: 'MySQL',
+  powerpoint: 'PowerPoint',
+  wordpress: 'WordPress',
+  ebay: 'eBay',
+  tiktok: 'TikTok',
+  instagram: 'Instagram',
+};
+
+function applySmartPreserve(word: string): string | null {
+  const match = word.match(/^([^A-Za-z0-9]*)([A-Za-z0-9]+)([^A-Za-z0-9]*)$/);
+  if (!match) return null;
+  const [, lead, core, trail] = match;
+  const preserved = SMART_PRESERVE_TERMS[core.toLowerCase()];
+  if (!preserved) return null;
+  return `${lead}${preserved}${trail}`;
+}
+
 function capitalizeWordPreserveLeadingPunct(word: string): string {
+  const smart = applySmartPreserve(word);
+  if (smart) return smart;
   const match = word.match(/^([^A-Za-zÀ-ÖØ-öø-ÿ]*)([A-Za-zÀ-ÖØ-öø-ÿ])(.*)$/);
   if (!match) return word;
   return `${match[1]}${match[2].toUpperCase()}${match[3].toLowerCase()}`;
@@ -166,7 +237,6 @@ export function toTitleCase(input: string, style: TitleStyle = 'AP'): string {
                     ? capitalizeWordPreserveLeadingPunct(part)
                     : part.toLowerCase();
                 }
-                // Capitalize second part unless it is a minor short word in Chicago/MLA
                 return isMinorWord(clean, style) && style !== 'AP' && style !== 'APA'
                   ? part.toLowerCase()
                   : capitalizeWordPreserveLeadingPunct(part);
@@ -199,6 +269,10 @@ export function toSentenceCase(input: string): string {
   });
   // Preserve standalone English pronoun "I" and contractions like "I'm", "I've", "I'll", "I'd"
   result = result.replace(/\bi(?=('m|'ve|'ll|'d|\b))/g, 'I');
+  // Preserve known acronyms & mixed-case brands (NASA, iPhone, ChatGPT, etc.)
+  result = result.replace(/\b[A-Za-z0-9]+\b/g, (word) => {
+    return SMART_PRESERVE_TERMS[word.toLowerCase()] ?? word;
+  });
   return result;
 }
 
@@ -245,14 +319,55 @@ export function toAlternatingCase(input: string, deterministic = true): string {
   return out;
 }
 
-function splitIdentifierWords(input: string): string[] {
-  return input
+function isNoisyMixedCaseWord(sub: string): boolean {
+  // Inverted Caps Lock / shouty mixed words like "hELLo", "wORLD", "tHIS", "tEST"
+  if (/^[a-z][A-Z]{2,}[a-z]*$/.test(sub)) {
+    return true;
+  }
+  // Alternating/SpongeBob meme words like "hElLo" or "mOcKiNg" (multiple single-letter humps)
+  const parts = sub
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .replace(/[_\-.]+/g, ' ')
-    .trim()
-    .split(/\s+/)
+    .split(' ')
     .filter(Boolean);
+  if (parts.length >= 3 && parts.filter((p) => p.length === 1).length >= 2) {
+    return true;
+  }
+  if (parts.length >= 3 && parts.every((p) => p.length <= 2)) {
+    return true;
+  }
+  return false;
+}
+
+function splitIdentifierWords(input: string): string[] {
+  const words: string[] = [];
+  const rawTokens = input.trim().split(/\s+/).filter(Boolean);
+
+  for (const rawTok of rawTokens) {
+    // Strip sentence punctuation around the token (commas, periods, quotes, parens, etc.)
+    const trimmed = rawTok.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+    if (!trimmed) continue;
+
+    // Split on explicit identifier delimiters (_, -, .)
+    const subTokens = trimmed.split(/[_\-.]+/).filter(Boolean);
+    for (const sub of subTokens) {
+      const clean = sub.replace(/[^a-zA-Z0-9]/g, '');
+      if (!clean) continue;
+
+      if (isNoisyMixedCaseWord(clean)) {
+        words.push(clean.toLowerCase());
+      } else {
+        const camelParts = clean
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .split(' ')
+          .filter(Boolean);
+        words.push(...camelParts);
+      }
+    }
+  }
+
+  return words;
 }
 
 function transformLines(input: string, fn: (line: string) => string): string {
@@ -315,15 +430,14 @@ export function toDotCase(input: string): string {
   });
 }
 
-export function stripFormattingToPlainText(input: string): string {
+function decodeHtmlEntities(input: string): string {
   return input
-    .replace(/<[^>]+>/g, '')
-    .replace(/[\u200B-\u200D\uFEFF]/g, '')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[\u201C\u201D]/g, '"')
-    .replace(/\u00A0/g, ' ')
-    .replace(/\r\n/g, '\n');
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
 }
 
 export function stripMarkdown(input: string): string {
@@ -333,10 +447,24 @@ export function stripMarkdown(input: string): string {
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/`{1,3}([^`]+)`{1,3}/g, '$1')
     .replace(/(\*\*|__)(.*?)\1/g, '$2')
-    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/\*([^*\n]+?)\*/g, '$1')
+    .replace(/(^|\s)_([^_\n]+?)_(?=\s|$|[.,!?;:])/g, '$1$2')
     .replace(/^>\s?/gm, '')
     .replace(/^[-*+]\s+/gm, '')
     .replace(/^\d+\.\s+/gm, '');
+}
+
+export function stripFormattingToPlainText(input: string): string {
+  const withoutTags = input.replace(/<[^>]+>/g, '');
+  const decoded = decodeHtmlEntities(withoutTags);
+  const withoutMarkdown = stripMarkdown(decoded);
+  return withoutMarkdown
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\r\n/g, '\n');
 }
 
 export function removeExtraSpaces(input: string): string {
@@ -519,10 +647,29 @@ export function getTextStats(input: string): TextStats {
   }
   const characters = input.length;
   const charactersNoSpaces = input.replace(/\s/g, '').length;
-  const trimmed = input.trim();
-  const words = trimmed ? trimmed.split(/\s+/).length : 0;
-  const sentenceMatches = trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
-  const sentences = trimmed ? (sentenceMatches ? sentenceMatches.length : 1) : 0;
+  // Strip combining marks (strikethrough/underline) and zero-width chars before counting visible words
+  const visible = input.replace(/[\u0300-\u036f\u200B-\u200D\uFEFF]/g, '').trim();
+  let words = 0;
+  if (visible) {
+    const tokens = visible
+      .split(/[\s_\-./]+/)
+      .map((t) => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+      .filter(Boolean);
+    for (const tok of tokens) {
+      if (/^[A-Za-z0-9]+$/.test(tok) && !isNoisyMixedCaseWord(tok)) {
+        const subParts = tok
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .split(' ')
+          .filter(Boolean);
+        words += subParts.length;
+      } else {
+        words += 1;
+      }
+    }
+  }
+  const sentenceMatches = visible.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+  const sentences = visible ? (sentenceMatches ? sentenceMatches.length : 1) : 0;
   const lines = input.split(/\r?\n/).length;
   return { characters, charactersNoSpaces, words, sentences, lines };
 }

@@ -12,7 +12,7 @@ export const SitemapView: React.FC = () => {
 
   return (
     <>
-      <section id="hero-tool" className="hero-section">
+      <section id="hero-tool" className="hero-section pattern-graph-bg">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Case Converted</a>
@@ -30,23 +30,6 @@ export const SitemapView: React.FC = () => {
                 utility, platform guide, 22 illustrated blog posts, and live XML sitemaps.
               </p>
             </div>
-
-            <img
-              src="/assets/img/hero-sitemap.svg"
-              alt="Case Converted HTML and XML Sitemap Directory illustration"
-              width={56}
-              height={44}
-              loading="eager"
-              className="hero-svg-mobile"
-            />
-            <img
-              src="/assets/img/hero-sitemap.svg"
-              alt="Case Converted HTML and XML Sitemap Directory illustration"
-              width={240}
-              height={140}
-              loading="eager"
-              className="hero-svg-desktop"
-            />
           </div>
 
           <div style={{ maxWidth: '480px', marginTop: '0.75rem' }}>
@@ -202,6 +185,32 @@ export const SitemapView: React.FC = () => {
                 </span>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="company-pages" className="content-section">
+        <div className="container">
+          <h2>7. Editorial, Contributor &amp; Machine Spec Pages</h2>
+          <div className="cards-grid cols-3">
+            <a href="/write-for-us/" className="info-card">
+              <h3>Write for Us</h3>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                /write-for-us/ — mnumanbodla786@gmail.com
+              </span>
+            </a>
+            <a href="/about/" className="info-card">
+              <h3>About &amp; Editorial Standards</h3>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                /about/
+              </span>
+            </a>
+            <a href="/sitemap.xml" className="info-card">
+              <h3>XML Sitemap Index</h3>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                /sitemap.xml
+              </span>
+            </a>
           </div>
         </div>
       </section>

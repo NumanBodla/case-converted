@@ -19,9 +19,10 @@
   - Pre-rendered static HTML for every canonical trailing-slash URL via Node.js SSR.
   - Consolidated `@graph` JSON-LD (`Organization`, `WebSite`, `WebApplication`, `BreadcrumbList`, `HowTo`, `FAQPage`, `SpeakableSpecification`, `BlogPosting`, `ImageObject`, `CollectionPage`).
   - HTML Sitemap (`/sitemap/`) with embedded links to `/sitemap.xml`, `/sitemap-tools.xml`, `/sitemap-guides.xml`, `/sitemap-blogs.xml`, `/robots.txt`, `/llms.txt`, and auto-generated `/llms-full.txt`.
-- **Modern Dual Theme & Accessibility**:
-  - Indigo (`#4F46E5`), Sky (`#0EA5E9`), Emerald (`#10B981`), and Slate (`#0F172A`) palette with Light & Dark mode support.
-  - Text-based geometric logo, custom SVG site icon, `44×44px` mobile tap targets, `100dvh` mobile-first hero layout, and `aria-live="polite"` announcements.
+- **Modern Porcelain-Violet-Teal Theme & Transparent Illustrations**:
+  - Built with **Tailwind CSS v4**, architectural **Pattern Graph** backgrounds across all Heroes and Footer, lite shadows, smooth micro-animations, and transparent vector SVG illustrations (`CLS = 0.00`).
+  - **64 Indexable Canonical Routes**: Homepage (`/`), 32 Tool Pages (Silos 1–4), 5 Platform/Rule Guides, Blog Hub (`/blog/`), 22 Illustrated Blog Posts, HTML Sitemap (`/sitemap/`), **Write for Us (`/write-for-us/` — `mnumanbodla786@gmail.com`)**, and About (`/about/`).
+  - Footer includes HTML Sitemap, Write for Us, `mnumanbodla786@gmail.com`, and `Made with ❤️ by Numan`.
 
 ---
 

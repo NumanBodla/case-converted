@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { ALL_BLOG_POSTS } from '../data/blogs';
 import { ALL_GUIDES } from '../data/guides';
 import { ALL_TOOL_PAGES } from '../data/tools';
-import { buildJsonLdGraph } from './schemaBuilder';
+import { SITE_ORIGIN, buildJsonLdGraph } from './schemaBuilder';
 import { getAllCanonicalPaths, resolvePageMeta } from './pageMeta';
 
 describe('JSON-LD @graph Builder & Route Integrity', () => {
+  it('uses canonical https://www.caseconverted.online domain', () => {
+    expect(SITE_ORIGIN).toBe('https://www.caseconverted.online');
+  });
   it('builds consolidated @graph with Organization, WebSite, WebApplication, and FAQPage for homepage', () => {
     const schema = buildJsonLdGraph({
       canonicalPath: '/',
@@ -51,12 +54,13 @@ describe('JSON-LD @graph Builder & Route Integrity', () => {
     expect((post?.image as Record<string, unknown>)['@type']).toBe('ImageObject');
   });
 
-  it('enforces unique trailing-slash canonical URLs across all 60+ routes and 22 blogs', () => {
+  it('enforces unique trailing-slash canonical URLs across all 64 routes and 22 blogs', () => {
     const paths = getAllCanonicalPaths();
     expect(ALL_TOOL_PAGES.length).toBe(32);
     expect(ALL_GUIDES.length).toBe(5);
     expect(ALL_BLOG_POSTS.length).toBe(22);
-    expect(paths.length).toBe(63);
+    expect(paths.length).toBe(64);
+    expect(paths).toContain('/write-for-us/');
     expect(new Set(paths).size).toBe(paths.length);
     for (const p of paths) {
       expect(p.endsWith('/')).toBe(true);

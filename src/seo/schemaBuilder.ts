@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://caseconverted.com';
+export const SITE_ORIGIN = 'https://www.caseconverted.online';
 
 export interface BreadcrumbItem {
   name: string;
@@ -19,7 +19,7 @@ export interface SchemaBuildInput {
   canonicalPath: string;
   title: string;
   description: string;
-  pageType: 'home' | 'tool' | 'guide' | 'blog-hub' | 'blog-post' | 'sitemap' | 'about';
+  pageType: 'home' | 'tool' | 'guide' | 'blog-hub' | 'blog-post' | 'sitemap' | 'about' | 'write-for-us';
   breadcrumbs: BreadcrumbItem[];
   faqs?: FAQItem[];
   howToName?: string;

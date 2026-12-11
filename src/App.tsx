@@ -6,6 +6,7 @@ import { GuidePageView } from './components/GuidePageView';
 import { Layout } from './components/Layout';
 import { SitemapView } from './components/SitemapView';
 import { ToolPageView } from './components/ToolPageView';
+import { WriteForUsView } from './components/WriteForUsView';
 import { getBlogByPath } from './data/blogs';
 import { getGuideByPath } from './data/guides';
 import { HOMEPAGE_DATA, getToolByPath } from './data/tools';
@@ -38,6 +39,8 @@ export const App: React.FC<AppProps> = ({ routePath }) => {
     view = <BlogPostView post={blog} />;
   } else if (canonicalPath === '/sitemap/') {
     view = <SitemapView />;
+  } else if (canonicalPath === '/write-for-us/') {
+    view = <WriteForUsView />;
   } else if (canonicalPath === '/about/') {
     view = <AboutView />;
   } else {

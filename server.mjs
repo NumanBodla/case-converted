@@ -27,7 +27,7 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'self';",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; worker-src 'self'; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; frame-ancestors 'self';",
 };
 
 function sendFile(res, filePath, statusCode = 200) {
@@ -51,12 +51,11 @@ const server = http.createServer((req, res) => {
   const parsed = new URL(rawUrl, `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(parsed.pathname);
 
-  // Enforce single canonical non-www + trailing slash on directory routes (301 redirect)
-  const host = req.headers.host || '';
-  if (host.startsWith('www.')) {
-    const cleanHost = host.slice(4);
+  // Enforce single canonical www.caseconverted.online + trailing slash on directory routes (301 redirect)
+  const host = (req.headers.host || '').toLowerCase();
+  if (host === 'caseconverted.online' || host.startsWith('caseconverted.online:')) {
     res.writeHead(301, {
-      Location: `https://${cleanHost}${pathname}${parsed.search}`,
+      Location: `https://www.caseconverted.online${pathname}${parsed.search}`,
       ...SECURITY_HEADERS,
     });
     res.end();

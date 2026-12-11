@@ -4,7 +4,7 @@ import { SectionIllustration } from './illustrations/SectionIllustration';
 export const AboutView: React.FC = () => {
   return (
     <>
-      <section id="hero-tool" className="hero-section">
+      <section id="hero-tool" className="hero-section pattern-graph-bg">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Case Converted</a>
@@ -35,6 +35,11 @@ export const AboutView: React.FC = () => {
               <strong>Entity Disambiguation:</strong> Case Converted operates strictly as digital
               text letter-casing software and developer formatting documentation. It has no
               affiliation with legal court docket systems.
+            </p>
+            <p>
+              Want to contribute a guide or report an issue? Visit{' '}
+              <a href="/write-for-us/">Write for Us</a> or email{' '}
+              <a href="mailto:mnumanbodla786@gmail.com">mnumanbodla786@gmail.com</a>.
             </p>
           </div>
 

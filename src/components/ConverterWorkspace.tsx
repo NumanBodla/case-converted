@@ -29,10 +29,15 @@ const DEFAULT_PRIMARY_MODES: CaseMode[] = [
   'title_case',
 ];
 
-const EXTRA_QUICK_MODES: CaseMode[] = [
+const ALL_MODES_ORDER: CaseMode[] = [
+  'sentence_case',
+  'lowercase',
+  'uppercase',
+  'title_case',
   'capitalized_case',
   'toggle_case',
   'alternating_case',
+  'spongebob_case',
   'camel_case',
   'pascal_case',
   'snake_case',
@@ -41,6 +46,8 @@ const EXTRA_QUICK_MODES: CaseMode[] = [
   'dot_case',
   'remove_formatting',
   'remove_spaces',
+  'remove_underscores',
+  'markdown_formatter',
   'binary_encode',
   'hex_encode',
   'small_text',
@@ -84,31 +91,42 @@ declare global {
 export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
   defaultMode,
   primaryModes = DEFAULT_PRIMARY_MODES,
-  switcherPills,
   placeholder = 'Paste or type text here to get your case converted instantly...',
   compact = false,
   initialText = '',
 }) => {
-  const [text, setText] = useState<string>(initialText);
+  const [inputText, setInputText] = useState<string>(initialText);
+  const [outputText, setOutputText] = useState<string>(() =>
+    initialText ? convertText(initialText, defaultMode, 'AP') : ''
+  );
   const [activeMode, setActiveMode] = useState<CaseMode>(defaultMode);
   const [titleStyle, setTitleStyle] = useState<TitleStyle>('AP');
   const [history, setHistory] = useState<string[]>([initialText]);
   const [historyIdx, setHistoryIdx] = useState<number>(0);
   const [announcement, setAnnouncement] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
+  const [shared, setShared] = useState<boolean>(false);
+  const [showMoreMobile, setShowMoreMobile] = useState<boolean>(false);
 
   const workerRef = useRef<Worker | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const jobIdRef = useRef<number>(0);
 
-  const stats = getTextStats(text);
+  const inputStats = getTextStats(inputText);
+  const outputStats = getTextStats(outputText);
+
+  // Build deduplicated primary vs extra modes list
+  const uniquePrimaryModes = Array.from(
+    new Set(primaryModes.includes(defaultMode) ? primaryModes : [defaultMode, ...primaryModes])
+  ).slice(0, 4);
+  const extraModes = ALL_MODES_ORDER.filter((m) => !uniquePrimaryModes.includes(m));
 
   const pushHistory = useCallback(
-    (nextText: string) => {
+    (nextInput: string) => {
       setHistory((prev) => {
         const sliced = prev.slice(0, historyIdx + 1);
-        if (sliced[sliced.length - 1] === nextText) return sliced;
-        const updated = [...sliced, nextText].slice(-30);
+        if (sliced[sliced.length - 1] === nextInput) return sliced;
+        const updated = [...sliced, nextInput].slice(-30);
         setHistoryIdx(updated.length - 1);
         return updated;
       });
@@ -116,74 +134,149 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
     [historyIdx]
   );
 
-  const finalizeConversion = useCallback(
-    (converted: string, mode: CaseMode) => {
-      setText(converted);
+  const runConversion = useCallback(
+    (sourceText: string, mode: CaseMode, styleToUse: TitleStyle, announce = true) => {
       setActiveMode(mode);
-      pushHistory(converted);
-      const nextStats = getTextStats(converted);
-      setAnnouncement(
-        `Text case converted to ${MODE_LABELS[mode]} — ${nextStats.words} ${
-          nextStats.words === 1 ? 'word' : 'words'
-        }`
-      );
-      if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'case_converted', { mode });
-      }
-    },
-    [pushHistory]
-  );
-
-  const applyConversion = useCallback(
-    (mode: CaseMode, overrideStyle?: TitleStyle) => {
-      const styleToUse = overrideStyle ?? titleStyle;
-      if (!text) {
-        setActiveMode(mode);
-        setAnnouncement(`Selected ${MODE_LABELS[mode]} mode. Paste or type text to convert.`);
+      if (!sourceText) {
+        setOutputText('');
+        setAnnouncement(
+          announce ? `Selected ${MODE_LABELS[mode]} mode. Paste or type text to convert.` : ''
+        );
         return;
       }
 
-      if (text.length > 50_000 && WORKER_MODES.has(mode) && typeof Worker !== 'undefined') {
+      const finish = (converted: string) => {
+        setOutputText(converted);
+        const nextStats = getTextStats(converted);
+        setAnnouncement(
+          `Text case converted to ${MODE_LABELS[mode]} — ${nextStats.words} ${
+            nextStats.words === 1 ? 'word' : 'words'
+          }`
+        );
+        if (announce && typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'case_converted', { mode });
+        }
+      };
+
+      if (sourceText.length > 50_000 && WORKER_MODES.has(mode) && typeof Worker !== 'undefined') {
         if (!workerRef.current) {
           workerRef.current = new Worker('/workers/caseWorker.js');
         }
         const jobId = ++jobIdRef.current;
         workerRef.current.onmessage = (ev: MessageEvent<{ id: number; output: string }>) => {
           if (ev.data.id === jobId) {
-            finalizeConversion(ev.data.output, mode);
+            finish(ev.data.output);
           }
         };
-        workerRef.current.postMessage({ id: jobId, text, mode, titleStyle: styleToUse });
+        workerRef.current.postMessage({
+          id: jobId,
+          text: sourceText,
+          mode,
+          titleStyle: styleToUse,
+        });
         return;
       }
 
-      const converted = convertText(text, mode, styleToUse);
-      finalizeConversion(converted, mode);
+      finish(convertText(sourceText, mode, styleToUse));
     },
-    [text, titleStyle, finalizeConversion]
+    []
   );
 
+  // Restore shared link state from URL hash (#mode=...&text=...) strictly client-side
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.hash) return;
+    try {
+      const params = new URLSearchParams(window.location.hash.slice(1));
+      const sharedText = params.get('text');
+      const sharedMode = params.get('mode') as CaseMode | null;
+      if (sharedText) {
+        const modeToApply = sharedMode && MODE_LABELS[sharedMode] ? sharedMode : defaultMode;
+        setInputText(sharedText);
+        setHistory([sharedText]);
+        setHistoryIdx(0);
+        runConversion(sharedText, modeToApply, titleStyle, false);
+      }
+    } catch {
+      // Ignore malformed hash
+    }
+    // Run only once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleInputChange = (nextVal: string) => {
+    setInputText(nextVal);
+    pushHistory(nextVal);
+    if (!nextVal) {
+      setOutputText('');
+      setAnnouncement('');
+      return;
+    }
+    runConversion(nextVal, activeMode, titleStyle, false);
+  };
+
   const handleCopy = useCallback(async () => {
-    if (!text) {
+    const textToCopy = outputText || inputText;
+    if (!textToCopy) {
       setAnnouncement('Nothing to copy yet. Paste or type text first.');
       return;
     }
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
-      setAnnouncement(`Copied ${stats.words} words to clipboard.`);
+      const count = getTextStats(textToCopy).words;
+      setAnnouncement(`Copied ${count} ${count === 1 ? 'word' : 'words'} to clipboard.`);
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
         window.gtag('event', 'copy_output', { mode: activeMode });
       }
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setAnnouncement('Clipboard access blocked. Select text and press Ctrl+C / Cmd+C.');
+      setAnnouncement('Clipboard access blocked. Select output text and press Ctrl+C / Cmd+C.');
     }
-  }, [text, stats.words, activeMode]);
+  }, [outputText, inputText, activeMode]);
+
+  const handleShare = useCallback(async () => {
+    const textToShare = outputText || inputText;
+    if (!textToShare) {
+      setAnnouncement('Enter text first to share a result.');
+      return;
+    }
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const hashPayload =
+      inputText.length <= 1200
+        ? `#mode=${encodeURIComponent(activeMode)}&text=${encodeURIComponent(inputText)}`
+        : '';
+    const shareUrl = `${baseUrl}${hashPayload}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `Case Converted — ${MODE_LABELS[activeMode]}`,
+          text: textToShare,
+          url: shareUrl,
+        });
+        setShared(true);
+        setAnnouncement('Shared converted output.');
+        setTimeout(() => setShared(false), 2000);
+        return;
+      } catch {
+        // Fall back to copying share link/output
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShared(true);
+      setAnnouncement('Share link copied to clipboard!');
+      setTimeout(() => setShared(false), 2000);
+    } catch {
+      setAnnouncement('Unable to copy share link automatically.');
+    }
+  }, [outputText, inputText, activeMode]);
 
   const handleDownloadTxt = useCallback(() => {
-    if (!text) return;
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const content = outputText || inputText;
+    if (!content) return;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -196,10 +289,11 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'download_txt', { mode: activeMode });
     }
-  }, [text, activeMode]);
+  }, [outputText, inputText, activeMode]);
 
   const handleClear = useCallback(() => {
-    setText('');
+    setInputText('');
+    setOutputText('');
     pushHistory('');
     setAnnouncement('Editor cleared.');
   }, [pushHistory]);
@@ -207,20 +301,24 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
   const handleUndo = useCallback(() => {
     if (historyIdx > 0) {
       const nextIdx = historyIdx - 1;
+      const prevInput = history[nextIdx];
       setHistoryIdx(nextIdx);
-      setText(history[nextIdx]);
-      setAnnouncement('Undid last conversion.');
+      setInputText(prevInput);
+      runConversion(prevInput, activeMode, titleStyle, false);
+      setAnnouncement('Undid last edit.');
     }
-  }, [history, historyIdx]);
+  }, [history, historyIdx, activeMode, titleStyle, runConversion]);
 
   const handleRedo = useCallback(() => {
     if (historyIdx < history.length - 1) {
       const nextIdx = historyIdx + 1;
+      const nextInput = history[nextIdx];
       setHistoryIdx(nextIdx);
-      setText(history[nextIdx]);
-      setAnnouncement('Redid conversion.');
+      setInputText(nextInput);
+      runConversion(nextInput, activeMode, titleStyle, false);
+      setAnnouncement('Redid edit.');
     }
-  }, [history, historyIdx]);
+  }, [history, historyIdx, activeMode, titleStyle, runConversion]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -228,8 +326,9 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       const content = typeof reader.result === 'string' ? reader.result : '';
-      const converted = convertText(content, activeMode, titleStyle);
-      finalizeConversion(converted, activeMode);
+      setInputText(content);
+      pushHistory(content);
+      runConversion(content, activeMode, titleStyle, true);
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -241,13 +340,13 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
       const key = e.key.toLowerCase();
       if (key === 'l') {
         e.preventDefault();
-        applyConversion('lowercase');
+        runConversion(inputText, 'lowercase', titleStyle, true);
       } else if (key === 'u') {
         e.preventDefault();
-        applyConversion('uppercase');
+        runConversion(inputText, 'uppercase', titleStyle, true);
       } else if (key === 't') {
         e.preventDefault();
-        applyConversion('title_case');
+        runConversion(inputText, 'title_case', titleStyle, true);
       } else if (key === 'c') {
         e.preventDefault();
         void handleCopy();
@@ -255,7 +354,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [applyConversion, handleCopy]);
+  }, [inputText, titleStyle, runConversion, handleCopy]);
 
   useEffect(() => {
     return () => {
@@ -275,9 +374,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             onChange={(e) => {
               const nextStyle = e.target.value as TitleStyle;
               setTitleStyle(nextStyle);
-              if (activeMode === 'title_case' && text) {
-                applyConversion('title_case', nextStyle);
-              }
+              runConversion(inputText, 'title_case', nextStyle, true);
             }}
           >
             <option value="AP">AP Stylebook</option>
@@ -287,47 +384,124 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
           </select>
         </div>
 
-        <span className="privacy-badge">
-          <span aria-hidden="true">●</span> 100% Client-Side Privacy
-        </span>
-      </div>
-
-      <label htmlFor="case-converter-input" className="sr-only">
-        Paste or type text to convert case
-      </label>
-      <textarea
-        id="case-converter-input"
-        className="converter-textarea"
-        style={compact ? { minHeight: '115px' } : undefined}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          pushHistory(e.target.value);
-        }}
-        placeholder={placeholder}
-        spellCheck={false}
-      />
-
-      <div className="stats-bar">
-        <div className="stats-items">
-          <span>
-            Chars: <strong>{stats.characters}</strong>
-          </span>
-          <span>
-            Words: <strong>{stats.words}</strong>
-          </span>
-          <span>
-            Sentences: <strong>{stats.sentences}</strong>
-          </span>
-          <span>
-            Lines: <strong>{stats.lines}</strong>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ minHeight: '38px', padding: '0 0.75rem', fontSize: '0.82rem' }}
+            onClick={() => {
+              const sample =
+                'hELLo wORLD, tHIS is A tEST of CASE conversion.\nThe NASA guide to iPhone users.';
+              setInputText(sample);
+              pushHistory(sample);
+              runConversion(sample, activeMode, titleStyle, true);
+            }}
+          >
+            Try Sample
+          </button>
+          <span className="privacy-badge">
+            <span aria-hidden="true">●</span> 100% Client-Side Privacy
           </span>
         </div>
-        {text.length > 50_000 && <span>Web Worker Active (&gt;50k chars)</span>}
       </div>
 
+      {/* Separate Input & Output Textareas */}
+      <div className="converter-io-grid">
+        <div className="io-panel">
+          <div className="io-panel-header">
+            <label htmlFor="case-converter-input" className="io-label">
+              Original Input
+            </label>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              Never overwritten
+            </span>
+          </div>
+          <textarea
+            id="case-converter-input"
+            className="converter-textarea"
+            style={compact ? { minHeight: '115px' } : undefined}
+            value={inputText}
+            onChange={(e) => handleInputChange(e.target.value)}
+            placeholder={placeholder}
+            spellCheck={false}
+          />
+          <div className="stats-bar">
+            <div className="stats-items">
+              <span>
+                Chars: <strong>{inputStats.characters}</strong>
+              </span>
+              <span>
+                Words: <strong>{inputStats.words}</strong>
+              </span>
+              <span>
+                Lines: <strong>{inputStats.lines}</strong>
+              </span>
+            </div>
+            {inputText.length > 50_000 && <span>Web Worker Active</span>}
+          </div>
+        </div>
+
+        <div className="io-panel">
+          <div className="io-panel-header">
+            <label htmlFor="case-converter-output" className="io-label">
+              Converted Output ({MODE_LABELS[activeMode]})
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ minHeight: '34px', padding: '0 0.65rem', fontSize: '0.78rem' }}
+                disabled={!outputText}
+                onClick={() => {
+                  if (!outputText) return;
+                  setInputText(outputText);
+                  pushHistory(outputText);
+                  runConversion(outputText, activeMode, titleStyle, true);
+                }}
+              >
+                Use as Input
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                style={{ minHeight: '34px', padding: '0 0.75rem', fontSize: '0.82rem' }}
+                onClick={handleCopy}
+              >
+                {copied ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="case-converter-output"
+            className="converter-textarea output-textarea"
+            style={compact ? { minHeight: '115px' } : undefined}
+            value={outputText}
+            readOnly
+            placeholder="Your case converted output appears here..."
+            aria-label="Converted output text"
+          />
+          <div className="stats-bar">
+            <div className="stats-items">
+              <span>
+                Chars: <strong>{outputStats.characters}</strong>
+              </span>
+              <span>
+                Words: <strong>{outputStats.words}</strong>
+              </span>
+              <span>
+                Sentences: <strong>{outputStats.sentences}</strong>
+              </span>
+              <span>
+                Lines: <strong>{outputStats.lines}</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Unified Non-Scrolling Modes (Each mode appears ONCE; wraps cleanly at desktop widths) */}
       <div className="mode-grid-primary" role="group" aria-label="Primary case conversion modes">
-        {primaryModes.map((mode) => {
+        {uniquePrimaryModes.map((mode) => {
           const isActive = activeMode === mode;
           const shortcut = SHORTCUTS[mode];
           return (
@@ -335,7 +509,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
               key={mode}
               type="button"
               className={`mode-btn ${isActive ? 'is-active' : ''}`}
-              onClick={() => applyConversion(mode)}
+              onClick={() => runConversion(inputText, mode, titleStyle, true)}
             >
               <span>{MODE_LABELS[mode]}</span>
               {shortcut && <span className="kbd-hint">{shortcut}</span>}
@@ -345,28 +519,35 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
       </div>
 
       {!compact && (
-        <div className="chip-scroll-row" role="region" aria-label="More conversion modes">
-          {EXTRA_QUICK_MODES.filter((m) => !primaryModes.includes(m)).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              className={`mode-chip ${activeMode === mode ? 'is-active' : ''}`}
-              onClick={() => applyConversion(mode)}
-            >
-              {MODE_LABELS[mode]}
-            </button>
-          ))}
-        </div>
-      )}
+        <>
+          <button
+            type="button"
+            className="more-modes-toggle"
+            aria-expanded={showMoreMobile}
+            onClick={() => setShowMoreMobile((v) => !v)}
+          >
+            {showMoreMobile
+              ? 'Hide Extra Modes'
+              : `Show All ${extraModes.length} Dev, Clean & Unicode Modes`}
+          </button>
 
-      {switcherPills && switcherPills.length > 0 && (
-        <nav className="chip-scroll-row" aria-label="Dedicated tool pages">
-          {switcherPills.map((pill) => (
-            <a key={pill.href} href={pill.href} className="mode-chip">
-              {pill.label}
-            </a>
-          ))}
-        </nav>
+          <div
+            className={`mode-grid-all-extra ${showMoreMobile ? 'is-expanded' : ''}`}
+            role="group"
+            aria-label="All developer, cleaning, and Unicode conversion modes"
+          >
+            {extraModes.map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                className={`mode-btn ${activeMode === mode ? 'is-active' : ''}`}
+                onClick={() => runConversion(inputText, mode, titleStyle, true)}
+              >
+                {MODE_LABELS[mode]}
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
       <div className="utility-actions">
@@ -374,7 +555,20 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
           {copied ? 'Copied Output' : 'Copy Output'}
           <span className="kbd-hint">Alt+C</span>
         </button>
-        <button type="button" className="btn-secondary" onClick={handleDownloadTxt} disabled={!text}>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleShare}
+          disabled={!outputText && !inputText}
+        >
+          {shared ? 'Link Copied!' : 'Share'}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleDownloadTxt}
+          disabled={!outputText && !inputText}
+        >
           Download .TXT
         </button>
         <button
@@ -407,7 +601,12 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
         >
           Redo
         </button>
-        <button type="button" className="btn-secondary" onClick={handleClear} disabled={!text}>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleClear}
+          disabled={!inputText && !outputText}
+        >
           Clear
         </button>
       </div>
@@ -420,10 +619,28 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
         <button type="button" className="btn-primary" onClick={handleCopy}>
           {copied ? 'Copied!' : 'Copy'}
         </button>
-        <button type="button" className="btn-secondary" onClick={handleDownloadTxt} disabled={!text}>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleShare}
+          disabled={!outputText && !inputText}
+        >
+          {shared ? 'Copied!' : 'Share'}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleDownloadTxt}
+          disabled={!outputText && !inputText}
+        >
           .TXT
         </button>
-        <button type="button" className="btn-secondary" onClick={handleClear} disabled={!text}>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleClear}
+          disabled={!inputText && !outputText}
+        >
           Clear
         </button>
       </div>

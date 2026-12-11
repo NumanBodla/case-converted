@@ -482,7 +482,7 @@ export const SILO3_TOOLS: ToolPageData[] = [
     answerCapsule:
       'A Markdown Formatter strips Markdown syntax characters—such as # headings, **bold** and *italic* asterisks, inline `code` backticks, > blockquotes, and [anchor](url) brackets—leaving clean, readable plain text. It is ideal for pasting AI responses or README docs into emails, slides, and Word documents.',
     examples: [
-      { input: '## **Case Converted** [Docs](https://caseconverted.com/)', output: 'Case Converted Docs', note: 'Removes Markdown syntax while keeping readable text' },
+      { input: '## **Case Converted** [Docs](https://www.caseconverted.online/)', output: 'Case Converted Docs', note: 'Removes Markdown syntax while keeping readable text' },
     ],
     howToSteps: [
       { name: 'Paste Input Text', text: 'Paste Markdown from GitHub, Obsidian, Notion, or AI assistants.' },

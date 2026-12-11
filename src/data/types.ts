@@ -1,6 +1,8 @@
 import { CaseMode } from '../engine/caseConverters';
 import { FAQItem, HowToStepItem } from '../seo/schemaBuilder';
 
+export type { FAQItem, HowToStepItem };
+
 export type SiloCategory =
   | 'Core Text'
   | 'Dev Cases'
@@ -98,6 +100,11 @@ export interface BlogSection {
   paragraphs: string[];
   listItems?: string[];
   table?: GuideTable;
+  codeSnippet?: {
+    language: string;
+    code: string;
+    caption?: string;
+  };
 }
 
 export interface BlogPostData {
@@ -110,6 +117,7 @@ export interface BlogPostData {
   h1: string;
   heroSubtitle: string;
   targetKeywords: string[];
+  alternativeKeywords?: string[];
   featuredImage: string;
   featuredAlt: string;
   authorName: string;

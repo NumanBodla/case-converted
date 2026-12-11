@@ -10,7 +10,6 @@ export interface GuidePageViewProps {
 
 export const GuidePageView: React.FC<GuidePageViewProps> = ({ guide }) => {
   const [wordFilter, setWordFilter] = useState('');
-  const heroImgPath = `/assets/img/${guide.imgSlug}.svg`;
 
   const filteredWords = TITLE_WORD_LOOKUP.filter(
     (entry) =>
@@ -20,7 +19,7 @@ export const GuidePageView: React.FC<GuidePageViewProps> = ({ guide }) => {
 
   return (
     <>
-      <section id="hero-tool" className="hero-section">
+      <section id="hero-tool" className="hero-section pattern-graph-bg">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Case Converted</a>
@@ -32,26 +31,13 @@ export const GuidePageView: React.FC<GuidePageViewProps> = ({ guide }) => {
 
           <div className="hero-header-grid">
             <div>
+              <div className="hero-eyebrow">
+                <span className="hero-badge-dot" aria-hidden="true" />
+                <span>Verified Stylebook &amp; Formula Reference</span>
+              </div>
               <h1 className="hero-h1">{guide.h1}</h1>
               <p className="hero-summary">{guide.heroSubtitle}</p>
             </div>
-
-            <img
-              src={heroImgPath}
-              alt={`Illustration for ${guide.name}`}
-              width={56}
-              height={44}
-              loading="eager"
-              className="hero-svg-mobile"
-            />
-            <img
-              src={heroImgPath}
-              alt={`Illustration for ${guide.name}`}
-              width={240}
-              height={140}
-              loading="eager"
-              className="hero-svg-desktop"
-            />
           </div>
 
           <ConverterWorkspace defaultMode={guide.defaultMode} compact />
@@ -238,6 +224,21 @@ export const GuidePageView: React.FC<GuidePageViewProps> = ({ guide }) => {
                 </span>
               </a>
             ))}
+          </div>
+
+          <div className="contact-cta-box" style={{ marginTop: '1.75rem' }}>
+            <div>
+              <h3 style={{ margin: '0 0 0.25rem' }}>Get in Touch or Contribute a Guide</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Questions or guest post pitches? Email{' '}
+                <a href="mailto:mnumanbodla786@gmail.com">mnumanbodla786@gmail.com</a> or visit{' '}
+                <a href="/write-for-us/">Write for Us</a>.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <a href="/write-for-us/" className="cta-btn">Write for Us →</a>
+              <a href="/sitemap/" className="btn-secondary">HTML Sitemap</a>
+            </div>
           </div>
         </div>
       </section>

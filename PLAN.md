@@ -8,27 +8,26 @@
 
 ## 1. Strategic & Visual Direction
 
-### 1.1 Color Theme (Modern Dual-Theme System)
-Rooted in Chapter 5 of the architecture blueprint with an upgraded high-contrast modern SaaS finish supporting both **Light Mode** and **Dark Mode** (`prefers-color-scheme` + persistent user toggle):
+### 1.1 Color Theme (Modern Porcelain-Violet-Teal-Coral Dual Theme)
+A distinctive editorial-SaaS palette supporting both **Light Mode** (Warm Porcelain default) and **Dark Mode** (`prefers-color-scheme` + persistent user toggle) with an architectural **Pattern Graph Background** on all Hero sections and Footer:
 
 | Token | Light Mode | Dark Mode | Purpose |
 | :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#F8FAFC` (Soft Surface) | `#0B1026` (Midnight Indigo) | Page canvas |
-| `--bg-surface` | `#FFFFFF` | `#111834` | Cards, editor workspace, panels |
-| `--bg-surface-alt` | `#F1F5F9` | `#172042` | Pills, tables, code blocks |
-| `--text-primary` | `#0F172A` (Slate Dark) | `#F8FAFC` | Headings & primary copy (≥ 7:1 contrast) |
-| `--text-secondary` | `#475569` | `#94A3B8` | Subtitles, captions, metadata |
-| `--brand-primary` | `#4F46E5` (Indigo Primary) | `#6366F1` | Primary CTA, active mode, focus rings |
-| `--brand-accent` | `#0EA5E9` (Sky Accent) | `#38BDF8` | Highlights, prism beams, links |
-| `--brand-success` | `#10B981` (Emerald Success) | `#34D399` | Copy confirmation, privacy shield, badges |
-| `--border-subtle` | `#E2E8F0` | `#243056` | Card outlines, table borders |
+| `--bg-canvas` | `#FAF9F7` (Warm Porcelain) | `#13101C` (Deep Eggplant) | Page canvas |
+| `--bg-surface` | `#FFFFFF` | `#1C172B` | Cards, editor workspace, panels |
+| `--bg-surface-alt` | `#F3F0FF` (Soft Lavender) | `#251F38` | Pills, tables, code blocks |
+| `--text-primary` | `#1E1B2E` | `#F8F7FC` | Headings & primary copy |
+| `--text-secondary` | `#4C4666` | `#D2CCE6` | Subtitles, captions, metadata |
+| `--brand-primary` | `#7C3AED` (Royal Violet) | `#8B5CF6` | Primary CTA, active mode, focus rings |
+| `--brand-accent` | `#0D9488` (Mint Teal) | `#2DD4BF` | Highlights, prism beams, links |
+| `--brand-coral` | `#F97316` (Warm Coral) | `#FB923C` | Accents & step badges |
+| `--brand-success` | `#10B981` (Emerald) | `#34D399` | Privacy badge, copy confirmation |
+| `--border-subtle` | `#E6E1F5` | `#2F2847` | Card outlines, table borders |
 
-### 1.2 Text-Based Brand Logo & Site Icon
-- **Text-Based Logo (`BrandLogo`)**: Uses `<span>` (never `<h1>`, preserving the strict single-`<h1>` rule) combining an inline geometric `Aa` prism emblem (`28×28` SVG) with a two-tone text wordmark: **Case** (Slate/White bold) + **Converted** (Indigo-to-Sky gradient).
-- **Site Icon (Favicon & App Icons)**:
-  - `/favicon.svg` — scalable vector icon with rounded-square Indigo-Midnight badge and crisp `Aa` monogram + Sky prism accent.
-  - `/assets/img/logo.svg` — `512×512` `ImageObject` brand logo referenced by Organization JSON-LD.
-  - `/site.webmanifest` — PWA metadata with theme color `#4F46E5`.
+### 1.2 Text-Based Brand Logo, Transparent SVGs & Site Icon
+- **Text-Based Logo (`BrandLogo`)**: Uses `<span>` (never `<h1>`, preserving the strict single-`<h1>` rule) combining an inline geometric `Aa` Violet-to-Teal emblem (`32×32` SVG) with a two-tone text wordmark: **Case** + **Converted**.
+- **Transparent Vector Illustrations**: All hero and section SVGs use transparent outer canvases (`fill="none"`) so diagrams float cleanly over pattern-graph backgrounds across Light & Dark modes.
+- **Site Icon**: `/favicon.svg`, `/assets/img/logo.svg` (`512×512`), and `/site.webmanifest`.
 
 ---
 

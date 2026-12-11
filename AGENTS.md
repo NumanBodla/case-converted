@@ -34,9 +34,11 @@ This repository implements the **Case Converted** web application and SEO/GEO/AI
    8. `#related-tools` — 4 sibling tools + 2 guides + 2 blogs + `/sitemap/` link + `ecosystem-hub.svg`
 
 5. **Illustration & CLS = 0.00 Mandate**:
-   - Every content section and blog post MUST have a custom geometric vector illustration (`<figure>` + `<figcaption>`). No stock photos.
+   - Every content section and blog post MUST have a custom transparent-canvas geometric vector illustration (`<figure>` + `<figcaption>`). No stock photos.
    - Every `<img>` and `<svg>` MUST declare explicit integer `width` and `height` attributes.
    - Hero illustrations use `loading="eager"`; below-the-fold illustrations use `loading="lazy" decoding="async"`.
+   - All Hero sections and Footer use `.pattern-graph-bg`.
+   - Keep `/write-for-us/` (`mnumanbodla786@gmail.com`) and `/sitemap/` linked from the footer and page CTAs.
 
 6. **GEO / AISEO Answer Capsules & Machine-Extractable Markup**:
    - Place a concise **40–60 word direct Answer Capsule** immediately under informational `<h2>` headings (CSS class `.answer-capsule` for `SpeakableSpecification`).

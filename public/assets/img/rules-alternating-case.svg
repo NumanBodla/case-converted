@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Alternating Case Converter rules">
-  <rect width="640" height="320" rx="16" fill="#0F172A"/>
-  <rect x="44" y="36" width="552" height="248" rx="14" fill="#111834" stroke="#334155"/>
-  <text x="72" y="82" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Style &amp; Syntax Rules Matrix</text>
-  <rect x="72" y="106" width="144" height="44" rx="8" fill="#1E293B"/>
-  <text x="92" y="134" font-family="monospace" font-size="15" fill="#94A3B8">a / an / the</text>
-  <rect x="234" y="106" width="160" height="44" rx="8" fill="#064E3B" stroke="#10B981"/>
-  <text x="252" y="134" font-family="monospace" font-size="15" fill="#34D399">AP: With (4+)</text>
-  <rect x="412" y="106" width="156" height="44" rx="8" fill="#1E1B4B" stroke="#6366F1"/>
-  <text x="428" y="134" font-family="monospace" font-size="15" fill="#A5B4FC">MLA: with</text>
-  <rect x="72" y="172" width="496" height="82" rx="10" fill="#0B1026" stroke="#334155"/>
-  <text x="94" y="206" font-family="monospace" font-size="16" fill="#38BDF8">really great idea -&gt; rEaLlY gReAt IdEa</text>
-  <text x="94" y="234" font-family="system-ui,sans-serif" font-size="13" fill="#94A3B8">Verified Unicode SpecialCasing + Stylebook Logic</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Alternating Case Converter rules" fill="none">
+  <rect x="24" y="24" width="592" height="272" rx="20" fill="#FFFFFF" fill-opacity="0.96" stroke="#DDD6FE" stroke-width="2.5"/>
+  <text x="54" y="70" font-family="system-ui,sans-serif" font-size="21" font-weight="800" fill="#1E1B2E">Style &amp; Syntax Rules Matrix</text>
+  <rect x="54" y="96" width="160" height="54" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <text x="76" y="129" font-family="monospace" font-size="16" font-weight="700" fill="#4C4666">a / an / the</text>
+  <rect x="234" y="96" width="174" height="54" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="252" y="129" font-family="monospace" font-size="16" font-weight="700" fill="#0F766E">AP: With (4+)</text>
+  <rect x="428" y="96" width="158" height="54" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="454" y="129" font-family="monospace" font-size="16" font-weight="700" fill="#C2410C">MLA: with</text>
+  <rect x="54" y="172" width="532" height="96" rx="14" fill="#FAF9F7" stroke="#E6E1F5" stroke-width="1.5"/>
+  <text x="78" y="212" font-family="monospace" font-size="18" font-weight="700" fill="#7C3AED">really great idea -&gt; rEaLlY gReAt IdEa</text>
+  <text x="78" y="246" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#6E678A">Unicode SpecialCasing + Smart Preserve Logic</text>
 </svg>

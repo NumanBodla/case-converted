@@ -29,7 +29,7 @@ export const BlogHubView: React.FC = () => {
 
   return (
     <>
-      <section id="hero-tool" className="hero-section">
+      <section id="hero-tool" className="hero-section pattern-graph-bg">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Case Converted</a>
@@ -47,23 +47,6 @@ export const BlogHubView: React.FC = () => {
                 JavaScript, SQL, AP/MLA Title Case rules, Unicode accessibility, and SEO URL casing.
               </p>
             </div>
-
-            <img
-              src="/assets/img/hero-blog-hub.svg"
-              alt="Case Converted Blog Hub illustration"
-              width={56}
-              height={44}
-              loading="eager"
-              className="hero-svg-mobile"
-            />
-            <img
-              src="/assets/img/hero-blog-hub.svg"
-              alt="Case Converted Blog Hub illustration"
-              width={240}
-              height={140}
-              loading="eager"
-              className="hero-svg-desktop"
-            />
           </div>
 
           <ConverterWorkspace defaultMode="title_case" compact />
@@ -140,6 +123,16 @@ export const BlogHubView: React.FC = () => {
                 </p>
               </article>
             ))}
+          </div>
+          <div className="contact-cta-box" style={{ marginTop: '2rem' }}>
+            <div>
+              <h3 style={{ margin: '0 0 0.25rem' }}>Want to Write for Case Converted?</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Share tutorials on typography, spreadsheets, or developer formatting. Contact{' '}
+                <a href="mailto:mnumanbodla786@gmail.com">mnumanbodla786@gmail.com</a>.
+              </p>
+            </div>
+            <a href="/write-for-us/" className="cta-btn">Write for Us →</a>
           </div>
         </div>
       </section>

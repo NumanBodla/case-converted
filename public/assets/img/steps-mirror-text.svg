@@ -1,13 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Mirror Text Generator steps">
-  <rect width="640" height="320" rx="16" fill="#0F172A"/>
-  <path d="M130 140 H510" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8"/>
-  <circle cx="130" cy="140" r="44" fill="#4F46E5"/>
-  <text x="122" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">1</text>
-  <text x="72" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Paste Input Text</text>
-  <circle cx="320" cy="140" r="44" fill="#0EA5E9"/>
-  <text x="312" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">2</text>
-  <text x="262" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Select Case Mode</text>
-  <circle cx="510" cy="140" r="44" fill="#10B981"/>
-  <text x="502" y="150" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#052E16">3</text>
-  <text x="454" y="218" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Copy or Export</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Mirror Text Generator steps" fill="none">
+  <defs>
+    <linearGradient id="sLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <path d="M120 116 H520" stroke="url(#sLine)" stroke-width="5" stroke-dasharray="8 8"/>
+  <rect x="20" y="36" width="190" height="248" rx="20" fill="#FFFFFF" fill-opacity="0.96" stroke="#DDD6FE" stroke-width="2.5"/>
+  <circle cx="115" cy="116" r="40" fill="#7C3AED"/>
+  <text x="104" y="128" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">1</text>
+  <text x="44" y="198" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#1E1B2E">Paste Text</text>
+  <text x="44" y="226" font-family="system-ui,sans-serif" font-size="14.5" font-weight="600" fill="#6E678A">Type or .TXT file</text>
+
+  <rect x="225" y="36" width="190" height="248" rx="20" fill="#FFFFFF" fill-opacity="0.96" stroke="#99F6E4" stroke-width="2.5"/>
+  <circle cx="320" cy="116" r="40" fill="#0D9488"/>
+  <text x="309" y="128" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">2</text>
+  <text x="250" y="198" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#1E1B2E">Pick Mode</text>
+  <text x="250" y="226" font-family="system-ui,sans-serif" font-size="14.5" font-weight="600" fill="#6E678A">Instant live output</text>
+
+  <rect x="430" y="36" width="190" height="248" rx="20" fill="#FFFFFF" fill-opacity="0.96" stroke="#FED7AA" stroke-width="2.5"/>
+  <circle cx="525" cy="116" r="40" fill="#F97316"/>
+  <text x="514" y="128" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">3</text>
+  <text x="454" y="198" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#1E1B2E">Copy / Share</text>
+  <text x="454" y="226" font-family="system-ui,sans-serif" font-size="14.5" font-weight="600" fill="#6E678A">Copy or .TXT export</text>
 </svg>

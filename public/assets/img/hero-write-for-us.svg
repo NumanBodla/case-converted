@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" role="img" aria-label="Write for Case Converted" fill="none">
+  <defs>
+    <linearGradient id="vGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <circle cx="115" cy="140" r="95" fill="#7C3AED" fill-opacity="0.10"/>
+  <circle cx="365" cy="140" r="95" fill="#0D9488" fill-opacity="0.10"/>
+
+  <!-- Left Input Card -->
+  <rect x="12" y="24" width="188" height="232" rx="20" fill="#FFFFFF" fill-opacity="0.95" stroke="#DDD6FE" stroke-width="2.5"/>
+  <circle cx="36" cy="48" r="5" fill="#F97316"/>
+  <circle cx="52" cy="48" r="5" fill="#F59E0B"/>
+  <circle cx="68" cy="48" r="5" fill="#10B981"/>
+  <text x="30" y="84" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#6E678A" letter-spacing="0.6">INPUT TEXT</text>
+  <rect x="28" y="98" width="156" height="56" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <text x="40" y="132" font-family="monospace" font-size="14" font-weight="700" fill="#1E1B2E">article pitch</text>
+  <rect x="28" y="170" width="156" height="36" rx="10" fill="url(#vGrad)"/>
+  <text x="44" y="193" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Write for Us</text>
+  <text x="30" y="232" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#7C3AED">100% Client-Side</text>
+
+  <!-- Center Aa Transform Node -->
+  <path d="M204 140 H276" stroke="url(#cGrad)" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <circle cx="240" cy="140" r="32" fill="#7C3AED" fill-opacity="0.18"/>
+  <circle cx="240" cy="140" r="24" fill="url(#vGrad)"/>
+  <text x="223" y="148" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">Aa</text>
+
+  <!-- Right Output Card -->
+  <rect x="280" y="24" width="188" height="232" rx="20" fill="#FFFFFF" fill-opacity="0.96" stroke="#5EEAD4" stroke-width="2.5"/>
+  <rect x="296" y="40" width="132" height="24" rx="12" fill="#CCFBF1"/>
+  <text x="310" y="56" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#0F766E">0ms INSTANT</text>
+  <text x="298" y="88" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#0D9488" letter-spacing="0.6">CONVERTED</text>
+  <rect x="296" y="102" width="156" height="56" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="308" y="135" font-family="monospace" font-size="14" font-weight="700" fill="#134E4A">Published Guide</text>
+  <rect x="296" y="174" width="156" height="36" rx="10" fill="#10B981"/>
+  <text x="334" y="197" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Copy Output</text>
+  <text x="298" y="232" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0D9488">UTF-8 &amp; Export</text>
+</svg>

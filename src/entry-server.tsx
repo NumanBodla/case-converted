@@ -4,9 +4,19 @@ import { App } from './App';
 import { ALL_BLOG_POSTS } from './data/blogs';
 import { ALL_GUIDES } from './data/guides';
 import { ALL_TOOL_PAGES, HOMEPAGE_DATA } from './data/tools';
+import { buildIllustrationSvg } from './illustrations/svgGenerator';
 import { getAllCanonicalPaths, resolvePageMeta } from './seo/pageMeta';
+import { SITE_ORIGIN } from './seo/schemaBuilder';
 
-export { ALL_BLOG_POSTS, ALL_GUIDES, ALL_TOOL_PAGES, HOMEPAGE_DATA, getAllCanonicalPaths, resolvePageMeta };
+export {
+  ALL_BLOG_POSTS,
+  ALL_GUIDES,
+  ALL_TOOL_PAGES,
+  HOMEPAGE_DATA,
+  buildIllustrationSvg,
+  getAllCanonicalPaths,
+  resolvePageMeta,
+};
 
 export function renderRoute(canonicalPath: string): {
   html: string;
@@ -20,7 +30,7 @@ export function renderRoute(canonicalPath: string): {
     </React.StrictMode>
   );
 
-  const canonicalUrl = `https://caseconverted.com${meta.canonicalPath}`;
+  const canonicalUrl = `${SITE_ORIGIN}${meta.canonicalPath}`;
   const escapedTitle = meta.titleTag
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

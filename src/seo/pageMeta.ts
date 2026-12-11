@@ -24,6 +24,7 @@ export function getAllCanonicalPaths(): string[] {
     '/blog/',
     ...ALL_BLOG_POSTS.map((b) => b.canonicalPath),
     '/sitemap/',
+    '/write-for-us/',
     '/about/',
   ];
 }
@@ -166,6 +167,27 @@ export function resolvePageMeta(rawPath: string): ResolvedPageMeta {
           { name: 'HTML Sitemap', path: '/sitemap/' },
         ],
         sitemapItems,
+      }),
+    };
+  }
+
+  if (canonicalPath === '/write-for-us/') {
+    const title = 'Write for Us — Contribute to Case Converted';
+    const desc =
+      'Contribute guest tutorials on text formatting, AP/MLA/Chicago capitalization, Excel/Word workflows, and string casing. Email mnumanbodla786@gmail.com.';
+    return {
+      canonicalPath: '/write-for-us/',
+      titleTag: title,
+      metaDescription: desc,
+      jsonLd: buildJsonLdGraph({
+        canonicalPath: '/write-for-us/',
+        title,
+        description: desc,
+        pageType: 'write-for-us',
+        breadcrumbs: [
+          { name: 'Case Converted', path: '/' },
+          { name: 'Write for Us', path: '/write-for-us/' },
+        ],
       }),
     };
   }

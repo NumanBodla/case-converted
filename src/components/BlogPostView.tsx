@@ -9,7 +9,7 @@ export interface BlogPostViewProps {
 export const BlogPostView: React.FC<BlogPostViewProps> = ({ post }) => {
   return (
     <article>
-      <section id="hero-tool" className="hero-section">
+      <section id="hero-tool" className="hero-section pattern-graph-bg">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Case Converted</a>
@@ -54,8 +54,8 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ post }) => {
 
       {post.sections.map((sec, idx) => (
         <section key={idx} className="content-section">
-          <div className="container section-grid">
-            <div className="prose-limit">
+          <div className={idx === 0 ? 'container section-grid' : 'container prose-limit'}>
+            <div className={idx === 0 ? 'prose-limit' : undefined}>
               <h2>{sec.h2}</h2>
               {sec.answerCapsule && <p className="answer-capsule">{sec.answerCapsule}</p>}
               {sec.paragraphs.map((p, pIdx) => (
@@ -67,6 +67,16 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ post }) => {
                     <li key={lIdx}>{li}</li>
                   ))}
                 </ol>
+              )}
+              {sec.codeSnippet && (
+                <figure className="code-snippet-figure">
+                  <pre className="code-block" data-language={sec.codeSnippet.language}>
+                    <code>{sec.codeSnippet.code}</code>
+                  </pre>
+                  {sec.codeSnippet.caption && (
+                    <figcaption className="text-muted text-sm">{sec.codeSnippet.caption}</figcaption>
+                  )}
+                </figure>
               )}
               {sec.table && (
                 <div className="table-wrap">
@@ -140,6 +150,24 @@ export const BlogPostView: React.FC<BlogPostViewProps> = ({ post }) => {
                 Browse the complete Case Converted editorial library.
               </span>
             </a>
+            <a href="/sitemap/" className="info-card">
+              <h3>HTML &amp; XML Sitemap Directory</h3>
+              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                Explore all 60+ Case Converted tools and guides.
+              </span>
+            </a>
+          </div>
+
+          <div className="contact-cta-box" style={{ marginTop: '1.75rem' }}>
+            <div>
+              <h3 style={{ margin: '0 0 0.25rem' }}>Get in Touch or Pitch an Article</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Questions or guest contributions? Email{' '}
+                <a href="mailto:mnumanbodla786@gmail.com">mnumanbodla786@gmail.com</a> or visit{' '}
+                <a href="/write-for-us/">Write for Us</a>.
+              </p>
+            </div>
+            <a href="/write-for-us/" className="cta-btn">Write for Us →</a>
           </div>
         </div>
       </section>
